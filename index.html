@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherNow - Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">⛅ WeatherNow</div>
+      <div class="search-wrap">
+        <input type="text" id="cityInput" placeholder="Search city..." autocomplete="off"/>
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+    </header>
+
+    <div id="loadingState" class="loading-state" style="display:none">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <main id="weatherMain" style="display:none">
+      <!-- CURRENT WEATHER -->
+      <section class="current-card">
+        <div class="current-left">
+          <div class="city-name" id="cityName">--</div>
+          <div class="country-name" id="countryName">--</div>
+          <div class="temp-big" id="tempBig">--°C</div>
+          <div class="feels-like" id="feelsLike">Feels like --°C</div>
+          <div class="weather-desc" id="weatherDesc">--</div>
+        </div>
+        <div class="current-right">
+          <div class="weather-icon" id="weatherIcon">🌤️</div>
+          <div class="date-time" id="dateTime">--</div>
+        </div>
+      </section>
+
+      <!-- STATS ROW -->
+      <section class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-value" id="humidity">--%</div>
+          <div class="stat-label">Humidity</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💨</div>
+          <div class="stat-value" id="windSpeed">-- km/h</div>
+          <div class="stat-label">Wind Speed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value" id="pressure">-- hPa</div>
+          <div class="stat-label">Pressure</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-value" id="tempMax">--°C</div>
+          <div class="stat-label">High Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">❄️</div>
+          <div class="stat-value" id="tempMin">--°C</div>
+          <div class="stat-label">Low Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-value" id="visibility">-- km</div>
+          <div class="stat-label">Visibility</div>
+        </div>
+      </section>
+
+      <!-- 5-DAY FORECAST -->
+      <section class="forecast-section">
+        <h2>5-Day Forecast</h2>
+        <div class="forecast-row" id="forecastRow"></div>
+      </section>
+
+      <!-- HOURLY CHART -->
+      <section class="chart-section">
+        <h2>24-Hour Temperature Trend</h2>
+        <div class="chart-wrap">
+          <canvas id="tempChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- DEFAULT STATE -->
+    <div class="default-state" id="defaultState">
+      <div class="default-icon">🌍</div>
+      <h2>Search for a City</h2>
+      <p>Enter any city name to get live weather data</p>
+      <div class="popular-cities">
+        <span class="city-chip" data-city="Delhi">Delhi</span>
+        <span class="city-chip" data-city="Mumbai">Mumbai</span>
+        <span class="city-chip" data-city="Meerut">Meerut</span>
+        <span class="city-chip" data-city="London">London</span>
+        <span class="city-chip" data-city="Tokyo">Tokyo</span>
+        <span class="city-chip" data-city="New York">New York</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
